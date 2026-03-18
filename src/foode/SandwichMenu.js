@@ -16,56 +16,56 @@ const SandwichMenu = () => {
         id: 1,
         name: "Veg Sandwich",
         description: "Fresh vegetables with butter and green chutney.",
-        price: "₹99",
+        price: "99",
         image: "https://static.vecteezy.com/system/resources/thumbnails/053/699/791/small/simple-sandwich-with-whole-grain-bread-lettuce-tomato-hummus-on-wooden-board-photo.jpg"
       },
       {
         id: 2,
         name: "Grilled Sandwich",
         description: "Crispy grilled sandwich with cheese and veggies.",
-        price: "₹119",
+        price: "119",
         image: "https://thumbs.dreamstime.com/b/veg-grilled-sandwich-served-ketchup-isolated-over-rustic-wooden-background-selective-focus-224440470.jpg"
       },
       {
         id: 3,
         name: "Cheese Sandwich",
         description: "Loaded with melted cheese and toasted bread.",
-        price: "₹129",
+        price: "129",
         image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSn2hu3Fh0pIgy0yqsNByXN8whsc6ui-zDeFg&s"
       },
       {
         id: 4,
         name: "Paneer Sandwich",
         description: "Indian style paneer sandwich with spices.",
-        price: "₹149",
+        price: "149",
         image: "https://media.istockphoto.com/id/1085142602/photo/paneer-tikka-sandwich-is-a-popular-indian-version-of-sandwich-using-cottage-cheese-curry-with.jpg?s=612x612&w=0&k=20&c=iB-7uxIUI5hExOAiKcFBbsb-B-rUYu0TfQQNyD0yy78="
       },
       {
         id: 5,
         name: "Chicken Sandwich",
         description: "Juicy chicken filling with mayonnaise.",
-        price: "₹169",
+        price: "169",
         image: "https://img.freepik.com/free-photo/griddled-chicken-sandwich-closeup_1147-505.jpg?semt=ais_hybrid&w=740&q=80"
       },
       {
         id: 6,
         name: "Club Sandwich",
         description: "Triple layered sandwich with fresh vegetables and sauces.",
-        price: "₹159",
+        price: "159",
         image: "https://thumbs.dreamstime.com/b/club-sandwich-white-plate-natural-colour-background-417617303.jpg"
       },
       {
         id: 7,
         name: "Reuben Sandwich",
         description: "Grilled corned beef, Swiss, sauerkraut, rye",
-        price: "₹100",
+        price: "100",
         image: "https://www.allrecipes.com/thmb/G-xhxjG51mXIRWMpr-VQ6WdEUoo=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/47717-reuben-sandwich-ii-mike-phillips-b77c676e6aaf45e280d34e0c668d8f2f.jpeg"
       },
       {
         id: 8,
         name: "Club Sandwich",
         description: "A triple-decker sandwich with toasted bread, bacon, chicken, lettuce, tomato.",
-        price: "₹200",
+        price: "200",
         image: "https://www.foodandwine.com/thmb/tM060YA0Fd0UALCmPQ-5gGWyBqA=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/Classic-Club-Sandwich-FT-RECIPE0523-99327c9c87214026b9419b949ee13a9c.jpg"
       }
     ];

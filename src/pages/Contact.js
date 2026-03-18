@@ -3,6 +3,41 @@ import { Container, Row, Col, Form, Button, Card } from 'react-bootstrap';
 import { Mail, Phone, MapPin, Send } from 'lucide-react';
 
 const Contact = () => {
+  const [formData, setFormData] = React.useState({
+    firstName: '',
+    lastName: '',
+    email: '',
+    message: ''
+  });
+  const [loading, setLoading] = React.useState(false);
+
+  const handleChange = (e) => {
+    setFormData({ ...formData, [e.target.name || e.target.id]: e.target.value });
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+    try {
+      const response = await fetch('http://localhost:5000/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData)
+      });
+      if (response.ok) {
+        alert('Message sent successfully!');
+        setFormData({ firstName: '', lastName: '', email: '', message: '' });
+      } else {
+        alert('Failed to send message.');
+      }
+    } catch (err) {
+      console.error(err);
+      alert('Error sending message.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <div className="py-5">
       <Container>
@@ -61,35 +96,35 @@ const Contact = () => {
             <Card className="border-0 shadow-sm h-100 p-4 rounded-4">
               <Card.Body>
                 <h3 className="fw-bold mb-4">Send a Message</h3>
-                <Form>
+                <Form onSubmit={handleSubmit}>
                   <Row className="g-3">
                     <Col md={6}>
                       <Form.Group className="mb-3">
                         <Form.Label className="fw-semibold">First Name</Form.Label>
-                        <Form.Control type="text" placeholder="John" className="py-2" />
+                        <Form.Control type="text" name="firstName" value={formData.firstName} onChange={handleChange} placeholder="John" className="py-2" required />
                       </Form.Group>
                     </Col>
                     <Col md={6}>
                       <Form.Group className="mb-3">
                         <Form.Label className="fw-semibold">Last Name</Form.Label>
-                        <Form.Control type="text" placeholder="Doe" className="py-2" />
+                        <Form.Control type="text" name="lastName" value={formData.lastName} onChange={handleChange} placeholder="Doe" className="py-2" required />
                       </Form.Group>
                     </Col>
                   </Row>
 
                   <Form.Group className="mb-3">
                     <Form.Label className="fw-semibold">Email Address</Form.Label>
-                    <Form.Control type="email" placeholder="john@example.com" className="py-2" />
+                    <Form.Control type="email" name="email" value={formData.email} onChange={handleChange} placeholder="john@example.com" className="py-2" required />
                   </Form.Group>
 
                   <Form.Group className="mb-4">
                     <Form.Label className="fw-semibold">Message</Form.Label>
-                    <Form.Control as="textarea" rows={5} placeholder="How can we help you?" />
+                    <Form.Control as="textarea" rows={5} name="message" value={formData.message} onChange={handleChange} placeholder="How can we help you?" required />
                   </Form.Group>
 
-                  <Button variant="primary" size="lg" className="w-100 rounded-pill d-flex justify-content-center align-items-center gap-2 fw-bold">
+                  <Button variant="primary" type="submit" size="lg" className="w-100 rounded-pill d-flex justify-content-center align-items-center gap-2 fw-bold" disabled={loading}>
                     <Send size={20} />
-                    Send Message
+                    {loading ? 'Sending...' : 'Send Message'}
                   </Button>
                 </Form>
               </Card.Body>

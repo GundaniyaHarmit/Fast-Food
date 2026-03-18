@@ -16,56 +16,56 @@ const FriesMenu = () => {
         id: 1,
         name: "Classic French Fries",
         description: "Crispy golden potato fries with light salt seasoning.",
-        price: "₹99",
+        price: "99",
         image: "https://img.freepik.com/free-photo/crispy-french-fries-with-ketchup-mayonnaise_1150-26588.jpg?semt=ais_rp_progressive&w=740&q=80"
       },
       {
         id: 2,
         name: "Cheese Fries",
         description: "Hot fries topped with melted cheddar cheese.",
-        price: "₹129",
+        price: "129",
         image: "https://static.vecteezy.com/system/resources/thumbnails/050/393/583/small/crispy-loaded-french-fries-with-cheese-sauce-and-bacon-photo.jpg"
       },
       {
         id: 3,
         name: "Peri Peri Fries",
         description: "Spicy peri peri seasoned fries with special spices.",
-        price: "₹119",
+        price: "119",
         image: "https://vanlavino.com/wp-content/uploads/2024/07/67268.jpg"
       },
       {
         id: 4,
         name: "Masala Fries",
         description: "Indian style masala fries with spicy seasoning.",
-        price: "₹109",
+        price: "109",
         image: "https://phoranmasala.com/cdn/shop/articles/masala-fries-recipe-crispy-indian-style-potato-fries-with-phoran-masala.png?v=1759689235"
       },
       {
         id: 5,
         name: "Loaded Fries",
         description: "Fries topped with cheese, sauces and herbs.",
-        price: "₹149",
+        price: "149",
         image: "https://static.vecteezy.com/system/resources/thumbnails/041/912/528/small/ai-generated-greasy-and-indulgent-loaded-cheese-fries-generative-ai-photo.jpeg"
       },
       {
         id: 6,
         name: "Garlic Fries",
         description: "Crispy fries tossed in garlic butter seasoning.",
-        price: "₹129",
+        price: "129",
         image: "https://www.suziethefoodie.com/wp-content/uploads/2025/10/garlic-fries-recipes.png"
       },
       {
         id: 7,
         name: "Tater tots",
         description: "Tater Tots are a popular American side dish made from grated potatoes formed into small, crispy, cylindrical shapes and deep-fried or baked",
-        price: "₹100",
+        price: "100",
         image: "https://www.seriouseats.com/thmb/aYoOOguiwKicWMgUwMYCPVFIjPA=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/20220202-tater-tots-vicky-wasik-10-8bb287641ace4c1a99dcf8ccdd69a1af.jpg"
       },
       {
         id: 8,
         name: "Potato Wedges",
         description: "Potato wedges are thick, wedge-shaped slices of unpeeled potatoes that are baked or fried until golden and crispy on the outside while remaining soft and fluffy inside.",
-        price: "₹200",
+        price: "200",
         image: "https://www.indianhealthyrecipes.com/wp-content/uploads/2020/10/potato-wedges-recipe.jpg"
       }
     ];

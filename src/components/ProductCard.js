@@ -25,7 +25,7 @@ const ProductCard = ({ product }) => {
         </Card.Text>
 
         <h5 className="text-success fw-bold">
-          ${product.price}
+          ₹{Number(product.price).toFixed(2)}
         </h5>
 
         <Button

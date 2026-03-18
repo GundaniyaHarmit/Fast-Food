@@ -1,55 +1,258 @@
 const express = require('express');
 const cors = require('cors');
+const bodyParser = require('body-parser');
+const db = require('./db');
+require('dotenv').config();
 
 const app = express();
-app.use(cors());
-app.use(express.json());
-
-// Mock Products Database
-const products = [
-  { id: 1, name: "Fresh Apples", category: "Fruits", price: 2.50, image: "https://images.unsplash.com/photo-1560806887-1e4cd0b6fac6?auto=format&fit=crop&q=80&w=500" },
-  { id: 2, name: "Organic Bananas", category: "Fruits", price: 1.20, image: "https://images.unsplash.com/photo-1603833665858-e61d17a86224?auto=format&fit=crop&q=80&w=500" },
-  { id: 3, name: "Whole Milk 1L", category: "Dairy", price: 1.50, image: "https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&q=80&w=500" },
-  { id: 4, name: "Farm Eggs (1 Dozen)", category: "Dairy", price: 3.00, image: "https://images.unsplash.com/photo-1506976785307-8732e854fa02?auto=format&fit=crop&q=80&w=500" },
-  { id: 5, name: "Whole Wheat Bread", category: "Bakery", price: 2.00, image: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&q=80&w=500" },
-  { id: 6, name: "Fresh Spinach", category: "Vegetables", price: 1.80, image: "https://images.unsplash.com/photo-1576045057995-568f588f82fb?auto=format&fit=crop&q=80&w=500" },
-  { id: 7, name: "Tomatoes", category: "Vegetables", price: 2.20, image: "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&q=80&w=500" },
-  { id: 8, name: "Potatoes", category: "Vegetables", price: 3.50, image: "https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&q=80&w=500" }
-];
-
-app.get('/api/products', (req, res) => {
-  res.json(products);
-});
-
-app.get('/api/products/:id', (req, res) => {
-  const product = products.find(p => p.id === parseInt(req.params.id));
-  if (product) {
-    res.json(product);
-  } else {
-    res.status(404).json({ message: 'Product not found' });
-  }
-});
-
-app.post('/api/login', (req, res) => {
-  const { email, password } = req.body;
-  // Mock login logic
-  if (email && password) {
-    res.json({ token: 'mock-jwt-token-123', user: { email, name: email.split('@')[0] } });
-  } else {
-    res.status(400).json({ message: 'Invalid credentials' });
-  }
-});
-
-app.post('/api/checkout', (req, res) => {
-  const { items, paymentDetails } = req.body;
-  if (!items || items.length === 0) {
-    return res.status(400).json({ message: 'Cart is empty' });
-  }
-  // Mock successful payment
-  res.json({ message: 'Payment successful, order placed!', orderId: Math.floor(Math.random() * 10000) });
-});
-
 const PORT = process.env.PORT || 5000;
+
+app.use(cors());
+app.use(bodyParser.json());
+
+// Signup
+app.post('/api/signup', async (req, res) => {
+    const { name, email, password } = req.body;
+    try {
+        const [result] = await db.execute(
+            'INSERT INTO users (name, email, password) VALUES (?, ?, ?)',
+            [name, email, password]
+        );
+        res.status(201).send('Signup successful!');
+    } catch (err) {
+        console.error(err);
+        if (err.code === 'ER_DUP_ENTRY') {
+            return res.status(400).send('Email already exists!');
+        }
+        res.status(500).send('Signup failed!');
+    }
+});
+
+// Login
+app.post('/api/login', async (req, res) => {
+    const { email, password } = req.body;
+    try {
+        const [rows] = await db.execute(
+            'SELECT id, name, email FROM users WHERE email = ? AND password = ?',
+            [email, password]
+        );
+        if (rows.length > 0) {
+            res.status(200).json({ user: rows[0] });
+        } else {
+            res.status(401).send('Invalid email or password');
+        }
+    } catch (err) {
+        console.error(err);
+        res.status(500).send('Login failed');
+    }
+});
+
+// Admin Login
+app.post('/api/admin/login', async (req, res) => {
+    const { name, password } = req.body;
+    try {
+        const [rows] = await db.execute(
+            'SELECT id, name FROM admins WHERE name = ? AND password = ?',
+            [name, password]
+        );
+        if (rows.length > 0) {
+            res.status(200).json({ user: { ...rows[0], role: 'admin' } });
+        } else {
+            res.status(401).send('Invalid admin credentials');
+        }
+    } catch (err) {
+        console.error(err);
+        res.status(500).send('Admin login failed');
+    }
+});
+
+// Get all admins
+app.get('/api/admins', async (req, res) => {
+    try {
+        const [rows] = await db.execute('SELECT id, name, created_at FROM admins ORDER BY created_at DESC');
+        res.status(200).json(rows);
+    } catch (err) {
+        console.error(err);
+        res.status(500).send('Error fetching admins');
+    }
+});
+
+// Add a new admin
+app.post('/api/admins', async (req, res) => {
+    const { name, password } = req.body;
+    try {
+        const [result] = await db.execute(
+            'INSERT INTO admins (name, password) VALUES (?, ?)',
+            [name, password]
+        );
+        res.status(201).json({ id: result.insertId, message: 'Admin added successfully' });
+    } catch (err) {
+        console.error(err);
+        if (err.code === 'ER_DUP_ENTRY') {
+            return res.status(400).send('Admin name already exists!');
+        }
+        res.status(500).send('Error adding admin');
+    }
+});
+
+// Update an admin
+app.put('/api/admins/:id', async (req, res) => {
+    const { id } = req.params;
+    const { name, password } = req.body;
+    try {
+        if (password) {
+            await db.execute('UPDATE admins SET name = ?, password = ? WHERE id = ?', [name, password, id]);
+        } else {
+            await db.execute('UPDATE admins SET name = ? WHERE id = ?', [name, id]);
+        }
+        res.status(200).send('Admin updated successfully');
+    } catch (err) {
+        console.error(err);
+        if (err.code === 'ER_DUP_ENTRY') {
+            return res.status(400).send('Admin name already exists!');
+        }
+        res.status(500).send('Error updating admin');
+    }
+});
+
+// Delete an admin
+app.delete('/api/admins/:id', async (req, res) => {
+    const { id } = req.params;
+    try {
+        await db.execute('DELETE FROM admins WHERE id = ?', [id]);
+        res.status(200).send('Admin deleted successfully');
+    } catch (err) {
+        console.error(err);
+        res.status(500).send('Error deleting admin');
+    }
+});
+
+// Get all products
+app.get('/api/products', async (req, res) => {
+    try {
+        const [rows] = await db.execute('SELECT * FROM products');
+        res.status(200).json(rows);
+    } catch (err) {
+        console.error(err);
+        res.status(500).send('Error fetching products');
+    }
+});
+
+// Add a new product
+app.post('/api/products', async (req, res) => {
+    const { name, description, price, image, category } = req.body;
+    try {
+        const [result] = await db.execute(
+            'INSERT INTO products (name, description, price, image, category) VALUES (?, ?, ?, ?, ?)',
+            [name, description, price, image, category]
+        );
+        res.status(201).json({ id: result.insertId, message: 'Product added successfully' });
+    } catch (err) {
+        console.error(err);
+        res.status(500).send('Error adding product');
+    }
+});
+
+// Update a product
+app.put('/api/products/:id', async (req, res) => {
+    const { id } = req.params;
+    const { name, description, price, image, category } = req.body;
+    try {
+        await db.execute(
+            'UPDATE products SET name = ?, description = ?, price = ?, image = ?, category = ? WHERE id = ?',
+            [name, description, price, image, category, id]
+        );
+        res.status(200).send('Product updated successfully');
+    } catch (err) {
+        console.error(err);
+        res.status(500).send('Error updating product');
+    }
+});
+
+// Delete a product
+app.delete('/api/products/:id', async (req, res) => {
+    const { id } = req.params;
+    try {
+        await db.execute('DELETE FROM products WHERE id = ?', [id]);
+        res.status(200).send('Product deleted successfully');
+    } catch (err) {
+        console.error(err);
+        res.status(500).send('Error deleting product');
+    }
+});
+
+// Get all orders (Admin)
+app.get('/api/orders', async (req, res) => {
+    try {
+        const [rows] = await db.execute('SELECT * FROM orders ORDER BY created_at DESC');
+        res.status(200).json(rows);
+    } catch (err) {
+        console.error(err);
+        res.status(500).send('Error fetching orders');
+    }
+});
+
+// Checkout / Place Order
+app.post('/api/checkout', async (req, res) => {
+    const { items, paymentDetails, userId } = req.body;
+    const total_amount = items.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+    const address = paymentDetails.address;
+
+    try {
+        const [orderResult] = await db.execute(
+            'INSERT INTO orders (user_id, total_amount, address) VALUES (?, ?, ?)',
+            [userId || null, total_amount, address]
+        );
+        const orderId = orderResult.insertId;
+
+        for (const item of items) {
+            await db.execute(
+                'INSERT INTO order_items (order_id, product_id, quantity, price) VALUES (?, ?, ?, ?)',
+                [orderId, item.id, item.quantity, item.price]
+            );
+        }
+
+        res.status(200).json({ message: 'Order placed successfully', orderId });
+    } catch (err) {
+        console.error(err);
+        res.status(500).send('Error placing order');
+    }
+});
+
+// Get all messages (Admin)
+app.get('/api/messages', async (req, res) => {
+    try {
+        const [rows] = await db.execute('SELECT * FROM messages ORDER BY created_at DESC');
+        res.status(200).json(rows);
+    } catch (err) {
+        console.error(err);
+        res.status(500).send('Error fetching messages');
+    }
+});
+
+// Delete a message (Admin)
+app.delete('/api/messages/:id', async (req, res) => {
+    const { id } = req.params;
+    try {
+        await db.execute('DELETE FROM messages WHERE id = ?', [id]);
+        res.status(200).send('Message deleted successfully');
+    } catch (err) {
+        console.error(err);
+        res.status(500).send('Error deleting message');
+    }
+});
+
+// Get all users (Admin)
+app.get('/api/users', async (req, res) => {
+    try {
+        const [rows] = await db.execute('SELECT id, name, email, created_at FROM users ORDER BY created_at DESC');
+        res.status(200).json(rows);
+    } catch (err) {
+        console.error(err);
+        res.status(500).send('Error fetching users');
+    }
+});
+
 app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
+    console.log(`Server running on port ${PORT}`);
 });

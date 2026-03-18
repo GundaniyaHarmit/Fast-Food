@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 
 const Signup = () => {
+    const navigate = useNavigate();
+
     const [formData, setFormData] = useState({
         name: '',
         email: '',
@@ -15,11 +17,34 @@ const Signup = () => {
 
     const handleSubmit = (e) => {
         e.preventDefault();
+
+        // Password check
         if (formData.password !== formData.confirmPassword) {
             alert("Passwords don't match!");
             return;
         }
-        console.log('Signup attempt:', formData);
+
+        // API call here ✅
+        fetch("http://localhost:5000/api/signup", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                name: formData.name,
+                email: formData.email,
+                password: formData.password
+            })
+        })
+            .then(res => res.text())
+            .then(data => {
+                alert(data);
+                navigate("/login"); // redirect after signup
+            })
+            .catch(err => {
+                console.error(err);
+                alert("Signup failed!");
+            });
     };
 
     return (
@@ -28,6 +53,7 @@ const Signup = () => {
                 <div className="card-body">
                     <h2 className="text-center mb-4 fw-bold text-success">Create Account</h2>
                     <p className="text-center text-muted mb-4">Join us today!</p>
+
                     <form onSubmit={handleSubmit}>
                         <div className="mb-3">
                             <label className="form-label fw-semibold">Full Name</label>
@@ -41,6 +67,7 @@ const Signup = () => {
                                 required
                             />
                         </div>
+
                         <div className="mb-3">
                             <label className="form-label fw-semibold">Email address</label>
                             <input
@@ -53,6 +80,7 @@ const Signup = () => {
                                 required
                             />
                         </div>
+
                         <div className="mb-3">
                             <label className="form-label fw-semibold">Password</label>
                             <input
@@ -65,6 +93,7 @@ const Signup = () => {
                                 required
                             />
                         </div>
+
                         <div className="mb-4">
                             <label className="form-label fw-semibold">Confirm Password</label>
                             <input
@@ -77,13 +106,21 @@ const Signup = () => {
                                 required
                             />
                         </div>
-                        <Link to="/" type="submit" className="btn btn-success btn-lg w-100 mb-3 shadow-sm rounded-pill py-2">
+
+                        {/* ✅ Correct submit button */}
+                        <button
+                            type="submit"
+                            className="btn btn-success btn-lg w-100 mb-3 shadow-sm rounded-pill py-2"
+                        >
                             Sign Up
-                        </Link>
+                        </button>
                     </form>
+
                     <div className="text-center mt-3">
                         <span className="text-muted">Already have an account? </span>
-                        <Link to="/login" className="text-success fw-bold text-decoration-none">Log In</Link>
+                        <Link to="/login" className="text-success fw-bold text-decoration-none">
+                            Log In
+                        </Link>
                     </div>
                 </div>
             </div>

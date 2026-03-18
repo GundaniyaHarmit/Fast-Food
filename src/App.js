@@ -21,6 +21,7 @@ import PaymentForm from './pages/PaymentForm';
 import Auth from './pages/Auth';
 import Login from './pages/Login';
 import Signup from './pages/Signup';
+import Admin from './pages/Admin';
 
 function App() {
   return (
@@ -43,6 +44,7 @@ function App() {
             <Route path="/auth" element={<Auth />} />
             <Route path="/login" element={<Login />} />
             <Route path="/signup" element={<Signup />} />
+            <Route path="/admin" element={<Admin />} />
           </Routes>
         </div>
         <Footer />

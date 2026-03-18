@@ -35,7 +35,7 @@ const Cart = () => {
                   <Col md={4} sm={4} xs={8}>
                     <h5 className="mb-1 fw-bold">{item.name}</h5>
                     <Badge bg="secondary" className="mb-2">{item.category}</Badge>
-                    <div className="lead text-success fw-bold">${item.price.toFixed(2)}</div>
+                    <div className="lead text-success fw-bold">${Number(item.price).toFixed(2)}</div>
                   </Col>
                   <Col md={4} sm={5} xs={12} className="mt-3 mt-sm-0 d-flex justify-content-center justify-content-md-start align-items-center">
                     <Button variant="outline-secondary" size="sm" onClick={() => updateQuantity(item.id, -1)}><FaMinus /></Button>
@@ -57,7 +57,7 @@ const Cart = () => {
             <h4 className="fw-bold mb-4">Order Summary</h4>
             <div className="d-flex justify-content-between mb-3">
               <span className="text-muted">Subtotal ({cart.reduce((a, c) => a + c.quantity, 0)} items)</span>
-              <span className="fw-bold">${getCartTotal().toFixed(2)}</span>
+              <span className="fw-bold">${Number(getCartTotal()).toFixed(2)}</span>
             </div>
             <div className="d-flex justify-content-between mb-3 border-bottom pb-3">
               <span className="text-muted">Shipping</span>
@@ -65,7 +65,7 @@ const Cart = () => {
             </div>
             <div className="d-flex justify-content-between mb-4 mt-2">
               <span className="h5 fw-bold">Total</span>
-              <span className="h4 fw-bold text-success">${getCartTotal().toFixed(2)}</span>
+              <span className="h4 fw-bold text-success">${Number(getCartTotal()).toFixed(2)}</span>
             </div>
             <Button
               variant="success"

@@ -8,24 +8,32 @@ const Login = () => {
 
     const navigate = useNavigate();
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
 
-        // Save user in localStorage
-        const userData = {
-            name: email.split("@")[0], // username from email
-            email: email
-        };
+        try {
+            const response = await fetch("http://localhost:5000/api/login", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ email, password })
+            });
 
-        localStorage.setItem("user", JSON.stringify(userData));
-
-        console.log("Login success:", userData);
-
-        // redirect to home
-        navigate("/");
-
-        // refresh header
-        window.location.reload();
+            if (response.ok) {
+                const data = await response.json();
+                localStorage.setItem("user", JSON.stringify(data.user));
+                console.log("Login success:", data.user);
+                navigate("/");
+                window.location.reload();
+            } else {
+                const errorText = await response.text();
+                alert(errorText || "Login failed!");
+            }
+        } catch (err) {
+            console.error("Login Error:", err);
+            alert("An error occurred during login.");
+        }
     };
 
     return (

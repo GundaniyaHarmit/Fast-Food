@@ -37,7 +37,7 @@ const PaymentForm = () => {
     fetch('http://localhost:5000/api/checkout', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ items: cart, paymentDetails: formData })
+      body: JSON.stringify({ items: cart, paymentDetails: formData, userId: user?.id })
     })
       .then(res => res.json())
       .then(data => {
@@ -75,7 +75,7 @@ const PaymentForm = () => {
             <h2 className="text-center fw-bold mb-4">Checkout Process</h2>
             <div className="mb-4 text-center">
               <span className="h5 text-muted">Total Amount: </span>
-              <span className="h4 fw-bold text-success">${getCartTotal().toFixed(2)}</span>
+              <span className="h4 fw-bold text-success">${Number(getCartTotal()).toFixed(2)}</span>
             </div>
 
             {error && <Alert variant="danger">{error}</Alert>}
@@ -116,7 +116,7 @@ const PaymentForm = () => {
               </Row>
 
               <Button variant="primary" type="submit" className="w-100 py-3 fw-bold fs-5 shadow-sm" disabled={loading}>
-                {loading ? 'Processing...' : `Pay $${getCartTotal().toFixed(2)}`}
+                {loading ? 'Processing...' : `Pay $${Number(getCartTotal()).toFixed(2)}`}
               </Button>
             </Form>
           </div>

@@ -16,56 +16,56 @@ const BurgerMenu = () => {
         id: 1,
         name: "Classic Burger",
         description: "Juicy grilled patty with fresh lettuce, tomato and cheese.",
-        price: "₹149",
+        price: "149",
         image: "https://img.freepik.com/free-photo/front-view-burger-stand_141793-15542.jpg"
       },
       {
         id: 2,
         name: "Cheese Burger",
         description: "Loaded with melted cheddar cheese and crispy vegetables.",
-        price: "₹169",
+        price: "169",
         image: "https://www.oliveandmango.com/images/uploads/2021_06_21_classic_grilled_cheeseburger_1.jpg"
       },
       {
         id: 3,
         name: "Double Patty Burger",
         description: "Two juicy patties with double cheese and sauces.",
-        price: "₹199",
+        price: "199",
         image: "https://img.freepik.com/free-photo/tasty-burger-with-fries_144627-24415.jpg"
       },
       {
         id: 4,
         name: "Veggie Burger",
         description: "Healthy vegetable patty with fresh toppings.",
-        price: "₹139",
+        price: "139",
         image: "https://img.freepik.com/free-photo/vegan-burger_1339-1546.jpg"
       },
       {
         id: 5,
         name: "Chicken Burger",
         description: "Crispy fried chicken with creamy mayonnaise sauce.",
-        price: "₹179",
+        price: "179",
         image: "https://www.themediterraneandish.com/wp-content/uploads/2024/05/Chicken-Burger-16.jpg"
       },
       {
         id: 6,
         name: "Spicy Burger",
         description: "Hot and spicy burger with special spicy sauce.",
-        price: "₹159",
+        price: "159",
         image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSvixFHN2QC1ogva3enA9cHZiLf3q1KWrvJ7w&s"
       },
       {
         id: 7,
         name: "Hamburger",
         description: "A hamburger is a popular, iconic sandwich consisting of a cooked, savory ground beef patty (typically 15-30% fat) served inside a sliced, toasted bun.",
-        price: "₹100",
+        price: "100",
         image: "https://mccormick.widen.net/content/ji25ygaxak/webp/McCormick_Grilled_Hamburger_2025_1620x1020.webp"
       },
       {
         id: 8,
         name: "Juicy Lucy",
         description: "A Juicy Lucy (or Jucy Lucy) is a Minnesota-invented cheeseburger featuring molten, liquid cheese sealed inside the beef patty rather than placed on top. ",
-        price: "₹200",
+        price: "200",
         image: "https://cdn.sanity.io/images/fr9flhkd/main/133a76a714125a041b82308521c35db0fb415b44-1800x1100.jpg?fm=webp&q=75&w=1280"
       }
     ];

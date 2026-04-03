@@ -56,6 +56,7 @@ CREATE TABLE IF NOT EXISTS admins (
 
 -- Seed Initial Admin (name: admin, pass: admin123)
 INSERT INTO admins (name, password) VALUES ('admin', 'admin123') ON DUPLICATE KEY UPDATE name=name;
+INSERT INTO admins (name, password) VALUES ('harmit', '2607') ON DUPLICATE KEY UPDATE name=name;
 
 -- Seed some initial data
 INSERT INTO products (name, description, price, image, category) VALUES

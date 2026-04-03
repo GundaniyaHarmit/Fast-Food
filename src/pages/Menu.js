@@ -24,19 +24,72 @@ const Menu = () => {
     fetchProducts();
   }, []);
 
+  // Levenshtein distance helper for auto-fixing spelling (Fuzzy search)
+  const getEditDistance = (a, b) => {
+    if (a.length === 0) return b.length;
+    if (b.length === 0) return a.length;
+    const matrix = [];
+    for (let i = 0; i <= b.length; i++) matrix[i] = [i];
+    for (let j = 0; j <= a.length; j++) matrix[0][j] = j;
+    for (let i = 1; i <= b.length; i++) {
+      for (let j = 1; j <= a.length; j++) {
+        if (b.charAt(i - 1) === a.charAt(j - 1)) {
+          matrix[i][j] = matrix[i - 1][j - 1];
+        } else {
+          matrix[i][j] = Math.min(
+            matrix[i - 1][j - 1] + 1, // substitution
+            Math.min(matrix[i][j - 1] + 1, matrix[i - 1][j] + 1) // insertion & deletion
+          );
+        }
+      }
+    }
+    return matrix[b.length][a.length];
+  };
+
   const categories = ["All", ...new Set(products.map((p) => p.category))];
 
   const filteredProducts = products.filter((product) => {
-
-    const matchesSearch = product.name
-      .toLowerCase()
-      .includes(search.toLowerCase());
+    let matchesSearch = true;
+    if (search.trim() !== "") {
+      const searchStr = search.toLowerCase().trim();
+      const targetStr = product.name.toLowerCase().trim();
+      
+      // If no exact match or substring match, run fuzzy match logic
+      if (!targetStr.includes(searchStr)) {
+        const searchWords = searchStr.split(/\s+/);
+        const targetWords = targetStr.split(/\s+/);
+        
+        let allWordsMatch = true;
+        for (const sw of searchWords) {
+          let matchFound = false;
+          for (const tw of targetWords) {
+            if (tw.includes(sw)) {
+              matchFound = true;
+              break;
+            }
+            // Allow 1 typo for small words, 2 for larger words
+            const maxDistance = sw.length <= 4 ? 1 : 2;
+            const prefix = tw.substring(0, sw.length);
+            
+            // Check spelling against word or prefix of the word
+            if (getEditDistance(sw, prefix) <= maxDistance || getEditDistance(sw, tw) <= maxDistance) {
+              matchFound = true;
+              break;
+            }
+          }
+          if (!matchFound) {
+            allWordsMatch = false;
+            break;
+          }
+        }
+        matchesSearch = allWordsMatch;
+      }
+    }
 
     const matchesCategory =
       category === "All" || product.category === category;
 
     return matchesSearch && matchesCategory;
-
   });
 
   return (

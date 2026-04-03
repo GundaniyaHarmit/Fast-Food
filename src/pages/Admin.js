@@ -25,6 +25,7 @@ const Admin = () => {
     name: "",
     password: "",
   });
+  const [isUploading, setIsUploading] = useState(false);
 
   useEffect(() => {
     const loggedAdmin = JSON.parse(localStorage.getItem("adminUser"));
@@ -121,6 +122,33 @@ const Admin = () => {
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+  const handleImageUpload = async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    const uploadData = new FormData();
+    uploadData.append("image", file);
+
+    setIsUploading(true);
+    try {
+      const res = await fetch("http://localhost:5000/api/upload", {
+        method: "POST",
+        body: uploadData,
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setFormData({ ...formData, image: data.imageUrl });
+      } else {
+        alert("Image upload failed");
+      }
+    } catch (err) {
+      console.error("Error uploading image", err);
+      alert("Error uploading image");
+    } finally {
+      setIsUploading(false);
+    }
   };
 
   const handleSubmit = async (e) => {
@@ -569,8 +597,14 @@ const Admin = () => {
               <Form.Control type="number" name="price" value={formData.price} onChange={handleChange} required />
             </Form.Group>
             <Form.Group className="mb-3">
-              <Form.Label>Image URL</Form.Label>
-              <Form.Control type="text" name="image" value={formData.image} onChange={handleChange} required />
+              <Form.Label>Product Image</Form.Label>
+              <Form.Control type="file" accept="image/*" onChange={handleImageUpload} disabled={isUploading} />
+              {isUploading && <div className="text-muted mt-2">Uploading photo...</div>}
+              {formData.image && (
+                <div className="mt-2 text-center">
+                  <img src={formData.image} alt="Preview" style={{ maxHeight: "150px", borderRadius: "8px", border: "1px solid #ddd", padding: "4px" }} />
+                </div>
+              )}
             </Form.Group>
             <Form.Group className="mb-3">
               <Form.Label>Description</Form.Label>
